@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="AajPagar Rewards — Earn coins and redeem cashback." />
+    <title>AajPagar | Rewards & Cashback</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="lang.js" defer></script>
+  </head>
+  <body>
+    <div class="bg-blobs" aria-hidden="true">
+      <div class="blob blob-1"></div>
+      <div class="blob blob-2"></div>
+      <div class="blob blob-3"></div>
+    </div>
+
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <div class="brand"><span class="brand-icon">⚡</span> AajPagar</div>
+        <a href="employee-home.html" class="btn btn-ghost-header">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          <span data-i18n="back">Back</span>
+        </a>
+      </div>
+    </header>
+
+    <main>
+      <!-- PAGE HERO -->
+      <section class="page-hero">
+        <div class="container fade-up">
+          <div class="page-hero-icon rewards-icon-bg">🪙</div>
+          <h1>Rewards & Cashback</h1>
+          <p class="lead">Earn coins on every action. Redeem for real rewards.</p>
+        </div>
+      </section>
+
+      <section class="rewards-section">
+        <div class="container">
+          <!-- COIN BALANCE -->
+          <div class="coin-balance-card fade-up delay-1">
+            <div class="coin-balance-inner">
+              <div class="coin-icon-lg">🪙</div>
+              <div>
+                <span class="coin-label">Your AajPagar Coins</span>
+                <h2 class="coin-amount" id="coin-balance">0</h2>
+                <p class="coin-sub">1 coin = ₹0.10 cashback value</p>
+              </div>
+            </div>
+            <button class="btn btn-glow" id="btn-redeem">
+              <span>Redeem Coins</span>
+              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 2v20M17 7l-5-5-5 5"/></svg>
+            </button>
+            <p id="redeem-message" class="message" aria-live="polite"></p>
+          </div>
+
+          <!-- WAYS TO EARN -->
+          <div class="fade-up delay-2">
+            <h3 class="section-title">🎯 Ways to Earn Coins</h3>
+            <div class="earn-grid">
+              <div class="earn-card">
+                <span class="earn-icon">📱</span>
+                <div>
+                  <strong>Pay a Bill</strong>
+                  <span>+10 coins per payment</span>
+                </div>
+              </div>
+              <div class="earn-card">
+                <span class="earn-icon">📤</span>
+                <div>
+                  <strong>UPI Payment</strong>
+                  <span>+5 coins per transaction</span>
+                </div>
+              </div>
+              <div class="earn-card">
+                <span class="earn-icon">🎁</span>
+                <div>
+                  <strong>Refer a Friend</strong>
+                  <span>+50 coins per referral</span>
+                </div>
+              </div>
+              <div class="earn-card">
+                <span class="earn-icon">🏺</span>
+                <div>
+                  <strong>Savings Deposit</strong>
+                  <span>+8 coins per deposit</span>
+                </div>
+              </div>
+              <div class="earn-card">
+                <span class="earn-icon">🔥</span>
+                <div>
+                  <strong>Daily Login</strong>
+                  <span>+2 coins per day</span>
+                </div>
+              </div>
+              <div class="earn-card">
+                <span class="earn-icon">🎟️</span>
+                <div>
+                  <strong>Use Partner Coupon</strong>
+                  <span>+15 coins per redemption</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ACHIEVEMENT BADGES -->
+          <div class="fade-up delay-2">
+            <h3 class="section-title">🏅 Achievement Badges</h3>
+            <div class="badges-grid" id="badges-grid">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+
+          <!-- EARN HISTORY -->
+          <div class="glass-card fade-up delay-3">
+            <h3>📜 Coin History</h3>
+            <div id="coin-history" class="coin-history">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-wrap">
+        <p data-i18n="footerText">© 2026 AajPagar. Zero-cost Early Wage Access.</p>
+        <nav>
+          <a href="#">About Us</a>
+          <a href="#">Contact</a>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+        </nav>
+      </div>
+    </footer>
+    <script src="rewards.js"></script>
+    <a href="chat.html" class="chat-fab" title="Chat with AajPagar Buddy">🤖</a>
+  </body>
+</html>

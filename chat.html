@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="AajPagar Buddy — Your AI financial assistant." />
+    <title>AajPagar | AajPagar Buddy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="lang.js" defer></script>
+  </head>
+  <body>
+    <div class="bg-blobs" aria-hidden="true">
+      <div class="blob blob-1"></div>
+      <div class="blob blob-2"></div>
+      <div class="blob blob-3"></div>
+    </div>
+
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <div class="brand"><span class="brand-icon">⚡</span> AajPagar</div>
+        <a href="employee-home.html" class="btn btn-ghost-header">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          <span data-i18n="back">Back</span>
+        </a>
+      </div>
+    </header>
+
+    <main>
+      <section class="chat-page">
+        <div class="container">
+          <!-- Chat Header -->
+          <div class="chat-header fade-up">
+            <div class="chat-avatar-lg">
+              <span>🤖</span>
+              <span class="chat-status-dot"></span>
+            </div>
+            <div>
+              <h1>AajPagar Buddy</h1>
+              <p class="chat-subtitle">Your AI Financial Assistant · Always online</p>
+            </div>
+          </div>
+
+          <!-- Chat Window -->
+          <div class="chat-window glass-card fade-up delay-1" id="chat-window">
+            <div class="chat-messages" id="chat-messages">
+              <!-- Messages rendered by JS -->
+            </div>
+          </div>
+
+          <!-- Quick Replies -->
+          <div class="chat-quick-replies fade-up delay-2" id="quick-replies">
+            <button class="quick-chip" data-msg="How should I manage my salary?">💰 Salary tips</button>
+            <button class="quick-chip" data-msg="How to save money?">🏦 How to save</button>
+            <button class="quick-chip" data-msg="I have a complaint">😤 Complaint</button>
+            <button class="quick-chip" data-msg="Explain my financial health score">📊 Health score</button>
+            <button class="quick-chip" data-msg="How does AajPagar work?">❓ How it works</button>
+            <button class="quick-chip" data-msg="Show me partner coupons">🎟️ Coupons</button>
+          </div>
+
+          <!-- Chat Input -->
+          <form class="chat-input-bar fade-up delay-2" id="chat-form">
+            <div class="chat-input-wrap">
+              <input type="text" id="chat-input" placeholder="Ask AajPagar Buddy anything..." autocomplete="off" required />
+              <button class="chat-send-btn" type="submit" aria-label="Send">
+                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <script src="chat.js"></script>
+  </body>
+</html>

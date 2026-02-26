@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="AajPagar — Track expenses and analyse spending patterns." />
+    <title>AajPagar | Expense Tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="lang.js" defer></script>
+  </head>
+  <body>
+    <div class="bg-blobs" aria-hidden="true">
+      <div class="blob blob-1"></div>
+      <div class="blob blob-2"></div>
+      <div class="blob blob-3"></div>
+    </div>
+
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <div class="brand"><span class="brand-icon">⚡</span> AajPagar</div>
+        <a href="employee-home.html" class="btn btn-ghost-header">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          <span data-i18n="back">Back</span>
+        </a>
+      </div>
+    </header>
+
+    <main>
+      <!-- PAGE HERO -->
+      <section class="page-hero">
+        <div class="container fade-up">
+          <div class="page-hero-icon expense-icon-bg">📊</div>
+          <h1>Expense Tracker</h1>
+          <p class="lead">Track every rupee. Know where your money goes.</p>
+        </div>
+      </section>
+
+      <section class="expense-section">
+        <div class="container">
+          <!-- SUMMARY CARDS -->
+          <div class="expense-summary fade-up delay-1">
+            <div class="summary-card summary-income">
+              <span class="summary-icon">💰</span>
+              <div>
+                <span class="summary-label">Monthly Income</span>
+                <strong id="exp-income">₹0</strong>
+              </div>
+            </div>
+            <div class="summary-card summary-spent">
+              <span class="summary-icon">🛒</span>
+              <div>
+                <span class="summary-label">Total Spent</span>
+                <strong id="exp-spent">₹0</strong>
+              </div>
+            </div>
+            <div class="summary-card summary-remaining">
+              <span class="summary-icon">💎</span>
+              <div>
+                <span class="summary-label">Remaining</span>
+                <strong id="exp-remaining">₹0</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="expense-grid">
+            <!-- ADD EXPENSE -->
+            <div class="glass-card expense-form-card fade-up delay-1">
+              <div class="card-ribbon"></div>
+              <h2>➕ Add Expense</h2>
+              <form id="expense-form" class="form" novalidate>
+                <div class="input-group">
+                  <span class="input-icon">📂</span>
+                  <select id="expCategory" required>
+                    <option value="">Select category</option>
+                    <option value="food">🍔 Food & Dining</option>
+                    <option value="rent">🏠 Rent</option>
+                    <option value="transport">🚗 Transport</option>
+                    <option value="shopping">🛍️ Shopping</option>
+                    <option value="bills">📱 Bills & Utilities</option>
+                    <option value="entertainment">🎬 Entertainment</option>
+                    <option value="health">🏥 Health</option>
+                    <option value="education">📚 Education</option>
+                    <option value="other">📦 Other</option>
+                  </select>
+                </div>
+                <div class="input-group">
+                  <span class="input-icon">₹</span>
+                  <input id="expAmount" type="number" min="1" step="1" placeholder="Amount (₹)" required />
+                </div>
+                <div class="input-group">
+                  <span class="input-icon">📝</span>
+                  <input id="expNote" type="text" placeholder="Note (optional)" />
+                </div>
+                <button class="btn btn-glow" type="submit">
+                  <span>Add Expense</span>
+                </button>
+              </form>
+              <p id="expense-message" class="message" aria-live="polite"></p>
+            </div>
+
+            <!-- DONUT CHART -->
+            <div class="glass-card expense-chart-card fade-up delay-2">
+              <div class="card-ribbon"></div>
+              <h2>📈 Spend Analysis</h2>
+              <div class="donut-wrap">
+                <div class="donut-chart" id="donut-chart">
+                  <div class="donut-center">
+                    <span id="donut-total">₹0</span>
+                    <small>Total Spent</small>
+                  </div>
+                </div>
+              </div>
+              <div class="chart-legend" id="chart-legend">
+                <!-- Rendered by JS -->
+              </div>
+            </div>
+          </div>
+
+          <!-- BAR CHART -->
+          <div class="glass-card expense-bar-card fade-up delay-2">
+            <div class="card-ribbon"></div>
+            <h2>📊 Category Breakdown</h2>
+            <div class="bar-chart" id="bar-chart">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+
+          <!-- EXPENSE HISTORY -->
+          <div class="glass-card fade-up delay-3">
+            <h3>🕐 Recent Expenses</h3>
+            <div id="expense-list" class="expense-list">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-wrap">
+        <p data-i18n="footerText">© 2026 AajPagar. Zero-cost Early Wage Access.</p>
+        <nav>
+          <a href="#">About Us</a>
+          <a href="#">Contact</a>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+        </nav>
+      </div>
+    </footer>
+    <script src="expense.js"></script>
+    <a href="chat.html" class="chat-fab" title="Chat with AajPagar Buddy">🤖</a>
+  </body>
+</html>

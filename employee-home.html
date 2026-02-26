@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="AajPagar employee dashboard — withdraw earned wages instantly, zero fees." />
+    <title>AajPagar Employee App</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="lang.js" defer></script>
+  </head>
+  <body>
+    <div class="bg-blobs" aria-hidden="true">
+      <div class="blob blob-1"></div>
+      <div class="blob blob-2"></div>
+      <div class="blob blob-3"></div>
+    </div>
+
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <div class="brand"><span class="brand-icon">⚡</span> AajPagar</div>
+        <a href="index.html" class="btn btn-ghost-header">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          Back
+        </a>
+      </div>
+    </header>
+
+    <main>
+      <!-- GREETING BAR -->
+      <section class="greeting-bar">
+        <div class="container">
+          <div class="greeting fade-up">
+            <div class="avatar" id="avatar">R</div>
+            <div>
+              <h1 class="greeting-name">Welcome, <span id="out-employee">Employee</span>!</h1>
+              <p class="greeting-meta">
+                <span class="meta-chip">🏢 <strong id="out-company">-</strong></span>
+                <span class="meta-chip">🆔 <strong id="out-employee-id">-</strong></span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BALANCE HERO -->
+      <section class="balance-section">
+        <div class="container balance-grid fade-up delay-1">
+          <div class="balance-card">
+            <div class="balance-card-inner">
+              <p class="balance-label">Available to Withdraw</p>
+              <h2 class="balance-amount" id="out-available">₹0.00</h2>
+              <div class="balance-bar-wrap">
+                <div class="balance-bar" id="balance-bar" style="width:100%"></div>
+              </div>
+              <p class="balance-sub">of <strong id="out-limit">₹0.00</strong> advance limit (50% salary)</p>
+            </div>
+            <div class="balance-glow"></div>
+          </div>
+
+          <div class="stat-row">
+            <div class="stat-card">
+              <span class="stat-emoji">💼</span>
+              <div>
+                <span>Monthly Salary</span>
+                <strong id="out-salary">₹0.00</strong>
+              </div>
+            </div>
+            <div class="stat-card">
+              <span class="stat-emoji">📤</span>
+              <div>
+                <span>Total Withdrawn</span>
+                <strong id="out-withdrawn">₹0.00</strong>
+              </div>
+            </div>
+            <div class="stat-card stat-card-highlight">
+              <span class="stat-emoji">🎉</span>
+              <div>
+                <span>You Pay</span>
+                <strong class="free-tag">₹0.00</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- QUICK ACTIONS NAV -->
+      <section class="quick-actions-strip fade-up delay-1">
+        <div class="container">
+          <div class="quick-actions-header">
+            <h3 class="section-title" data-i18n="quickActions">Quick Actions</h3>
+            <span class="section-badge">NEW</span>
+          </div>
+          <div class="quick-nav">
+            <a href="bills.html" class="quick-nav-item">
+              <div class="quick-nav-bubble bills-bubble">
+                <svg width="26" height="26" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="9" y1="10" x2="15" y2="10"/><line x1="9" y1="14" x2="13" y2="14"/><circle cx="12" cy="6" r="0.5" fill="#fff"/></svg>
+              </div>
+              <span class="quick-nav-label" data-i18n="billPayTitle">Bill Payments</span>
+            </a>
+            <a href="upi-pay.html" class="quick-nav-item">
+              <div class="quick-nav-bubble upi-bubble">
+                <svg width="26" height="26" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM17 17h3v3h-3zM14 17h0.5M17 14h0.5"/></svg>
+              </div>
+              <span class="quick-nav-label" data-i18n="upiTitle">UPI / QR Pay</span>
+            </a>
+            <a href="savings.html" class="quick-nav-item">
+              <div class="quick-nav-bubble savings-bubble">
+                <svg width="26" height="26" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16"/><path d="M3 21h18"/><path d="M9 7h6M9 11h6M9 15h4"/></svg>
+                <span class="bubble-badge">🏺</span>
+              </div>
+              <span class="quick-nav-label" data-i18n="savingsTitle">Savings Jar</span>
+            </a>
+            <a href="expense.html" class="quick-nav-item">
+              <div class="quick-nav-bubble" style="background:linear-gradient(135deg,#f59e0b,#d97706)">
+                <svg width="26" height="26" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M4 8h16M8 4v16"/></svg>
+              </div>
+              <span class="quick-nav-label">Expenses</span>
+            </a>
+            <a href="rewards.html" class="quick-nav-item">
+              <div class="quick-nav-bubble" style="background:linear-gradient(135deg,#eab308,#ca8a04)">
+                <svg width="26" height="26" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v12M8 10l4-4 4 4M8 14h8"/></svg>
+              </div>
+              <span class="quick-nav-label">Rewards</span>
+            </a>
+            <a href="coupons.html" class="quick-nav-item">
+              <div class="quick-nav-bubble" style="background:linear-gradient(135deg,#8b5cf6,#6366f1)">
+                <svg width="26" height="26" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M2 9a3 3 0 003 3v0a3 3 0 003-3V5H2zM8 5h14v4a3 3 0 01-3 3v0a3 3 0 01-3-3"/><path d="M2 12h20v7a2 2 0 01-2 2H4a2 2 0 01-2-2z"/></svg>
+              </div>
+              <span class="quick-nav-label">Coupons</span>
+            </a>
+            <a href="health.html" class="quick-nav-item">
+              <div class="quick-nav-bubble" style="background:linear-gradient(135deg,#10b981,#059669)">
+                <svg width="26" height="26" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+              </div>
+              <span class="quick-nav-label">Health Score</span>
+            </a>
+            <a href="support.html" class="quick-nav-item">
+              <div class="quick-nav-bubble" style="background:linear-gradient(135deg,#64748b,#475569)">
+                <svg width="26" height="26" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              </div>
+              <span class="quick-nav-label">Support</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ACTION CARDS -->
+      <section class="actions-section">
+        <div class="container actions-grid">
+          <!-- Withdraw -->
+          <article class="action-card fade-up delay-2">
+            <div class="action-header withdraw-header">
+              <div class="action-icon-circle">
+                <svg width="24" height="24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 2v20M17 7l-5-5-5 5"/></svg>
+              </div>
+              <div>
+                <h3>Withdraw Wages</h3>
+                <p>Instant transfer to your bank</p>
+              </div>
+            </div>
+            <form id="withdraw-form" class="form" novalidate>
+              <div class="input-group">
+                <span class="input-icon">₹</span>
+                <input id="withdrawAmount" name="withdrawAmount" type="number" min="1" step="0.01" placeholder="Enter amount to withdraw" required />
+              </div>
+              <button class="btn btn-glow" type="submit">
+                <span>Withdraw Now — ₹0 charges</span>
+                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </button>
+            </form>
+            <p id="withdraw-message" class="message" aria-live="polite"></p>
+
+            <div class="history">
+              <h4>Recent Withdrawals</h4>
+              <ul id="history-list"></ul>
+            </div>
+          </article>
+
+          <!-- AajPagar Pay -->
+          <article class="action-card fade-up delay-3">
+            <div class="action-header pay-header">
+              <div class="action-icon-circle pay-icon">
+                <svg width="24" height="24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+              </div>
+              <div>
+                <h3>AajPagar Pay</h3>
+                <p>RuPay Card · Digital Wallet</p>
+              </div>
+              <span class="pill">Active</span>
+            </div>
+            <div class="feature-metrics">
+              <div>
+                <span>Merchant Spend</span>
+                <strong id="out-spend">₹0.00</strong>
+              </div>
+              <div>
+                <span>Transactions</span>
+                <strong id="out-spend-tx">0</strong>
+              </div>
+            </div>
+            <form id="spend-form" class="inline-form" novalidate>
+              <div class="input-group compact">
+                <span class="input-icon">🛒</span>
+                <input id="spendAmount" name="spendAmount" type="number" min="1" step="0.01" placeholder="Add merchant spend ₹" required />
+              </div>
+              <button class="btn btn-secondary" type="submit">Add Spend</button>
+            </form>
+            <p id="spend-message" class="message" aria-live="polite"></p>
+          </article>
+
+          <!-- Marketplace -->
+          <article class="action-card fade-up delay-2">
+            <div class="action-header marketplace-header">
+              <div class="action-icon-circle marketplace-icon">
+                <svg width="24" height="24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+              </div>
+              <div>
+                <h3>Financial Marketplace</h3>
+                <p>Curated financial products</p>
+              </div>
+            </div>
+            <div class="offers" id="offers-list">
+              <button class="offer-btn" data-offer="micro-insurance" type="button">
+                <span class="offer-icon">🛡️</span>
+                <div>
+                  <strong>Micro-Insurance</strong>
+                  <span>Affordable coverage for you & family</span>
+                </div>
+              </button>
+              <button class="offer-btn" data-offer="wealth-starter" type="button">
+                <span class="offer-icon">📈</span>
+                <div>
+                  <strong>Wealth Starter SIP</strong>
+                  <span>Start investing from ₹100/month</span>
+                </div>
+              </button>
+            </div>
+            <p id="marketplace-message" class="message" aria-live="polite"></p>
+          </article>
+
+          <!-- Credit Passport -->
+          <article class="action-card fade-up delay-2">
+            <div class="action-header credit-header">
+              <div class="action-icon-circle credit-icon">
+                <svg width="24" height="24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              </div>
+              <div>
+                <h3>Credit Passport</h3>
+                <p>Boost your loan eligibility</p>
+              </div>
+              <span class="pill pill-cyan">Verified</span>
+            </div>
+            <label class="consent-row" for="creditConsent">
+              <input id="creditConsent" type="checkbox" />
+              <span>I consent to share verified employment data for external credit checks.</span>
+            </label>
+            <div class="feature-metrics">
+              <div>
+                <span>Consent Status</span>
+                <strong id="out-consent">Not Granted</strong>
+              </div>
+              <div>
+                <span>Credit Passport Score</span>
+                <strong id="out-credit-score" class="score-text">--</strong>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- FINANCIAL TIPS -->
+      <section class="tips-section">
+        <div class="container">
+          <h3 class="section-title" data-i18n="tipsTitle">💡 Financial Tips</h3>
+          <div class="tips-carousel" id="tips-carousel"></div>
+        </div>
+      </section>
+
+      <!-- REFERRAL -->
+      <section class="referral-section">
+        <div class="container">
+          <div class="referral-card">
+            <div class="referral-content">
+              <h3 data-i18n="referralTitle">🎁 Refer & Earn</h3>
+              <p data-i18n="referralText">Invite your colleagues to AajPagar. Both of you get ₹50 credit!</p>
+              <div class="referral-code-box">
+                <span class="referral-label" data-i18n="referralCode">Your Referral Code</span>
+                <div class="referral-code" id="referral-code">AAJP-XXXX</div>
+              </div>
+              <div class="referral-actions">
+                <button class="btn btn-glow" id="btn-copy-referral">
+                  📋 <span data-i18n="btnCopy">Copy Code</span>
+                </button>
+                <button class="btn btn-secondary" id="btn-share-whatsapp">
+                  💬 <span data-i18n="btnShare">Share via WhatsApp</span>
+                </button>
+              </div>
+            </div>
+            <div class="referral-illustration">🎉</div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-wrap">
+        <p data-i18n="footerText">© 2026 AajPagar. Zero-cost Early Wage Access.</p>
+        <nav>
+          <a href="#">About Us</a>
+          <a href="#">Contact</a>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+        </nav>
+      </div>
+    </footer>
+    <script src="employee-home.js"></script>
+    <a href="chat.html" class="chat-fab" title="Chat with AajPagar Buddy">🤖</a>
+  </body>
+</html>

@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="AajPagar — Your Financial Health Score at a glance." />
+    <title>AajPagar | Financial Health</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="lang.js" defer></script>
+  </head>
+  <body>
+    <div class="bg-blobs" aria-hidden="true">
+      <div class="blob blob-1"></div>
+      <div class="blob blob-2"></div>
+      <div class="blob blob-3"></div>
+    </div>
+
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <div class="brand"><span class="brand-icon">⚡</span> AajPagar</div>
+        <a href="employee-home.html" class="btn btn-ghost-header">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          <span data-i18n="back">Back</span>
+        </a>
+      </div>
+    </header>
+
+    <main>
+      <!-- PAGE HERO -->
+      <section class="page-hero">
+        <div class="container fade-up">
+          <div class="page-hero-icon health-icon-bg">💚</div>
+          <h1>Financial Health Score</h1>
+          <p class="lead">A complete picture of your financial well-being</p>
+        </div>
+      </section>
+
+      <section class="health-section">
+        <div class="container">
+          <!-- SCORE GAUGE -->
+          <div class="health-gauge-card glass-card fade-up delay-1">
+            <div class="card-ribbon"></div>
+            <div class="gauge-wrap">
+              <div class="gauge" id="gauge">
+                <div class="gauge-fill" id="gauge-fill"></div>
+                <div class="gauge-center">
+                  <span class="gauge-score" id="gauge-score">0</span>
+                  <span class="gauge-label">out of 100</span>
+                </div>
+              </div>
+              <div class="gauge-rating" id="gauge-rating">Calculating...</div>
+              <p class="gauge-desc" id="gauge-desc">We're analysing your financial behaviour</p>
+            </div>
+          </div>
+
+          <!-- BREAKDOWN -->
+          <div class="health-breakdown fade-up delay-2">
+            <h3 class="section-title">📋 Score Breakdown</h3>
+            <div class="breakdown-grid">
+              <div class="breakdown-card">
+                <div class="breakdown-head">
+                  <span class="breakdown-icon">🏦</span>
+                  <div>
+                    <strong>Savings Rate</strong>
+                    <span id="bd-savings-pct">0%</span>
+                  </div>
+                </div>
+                <div class="breakdown-bar"><div class="breakdown-fill savings-fill" id="bd-savings-bar" style="width:0%"></div></div>
+                <p class="breakdown-tip" id="bd-savings-tip">Start saving to improve this score</p>
+              </div>
+              <div class="breakdown-card">
+                <div class="breakdown-head">
+                  <span class="breakdown-icon">📱</span>
+                  <div>
+                    <strong>Bill Payment Consistency</strong>
+                    <span id="bd-bills-pct">0%</span>
+                  </div>
+                </div>
+                <div class="breakdown-bar"><div class="breakdown-fill bills-fill" id="bd-bills-bar" style="width:0%"></div></div>
+                <p class="breakdown-tip" id="bd-bills-tip">Pay bills regularly to improve</p>
+              </div>
+              <div class="breakdown-card">
+                <div class="breakdown-head">
+                  <span class="breakdown-icon">💸</span>
+                  <div>
+                    <strong>Spending Discipline</strong>
+                    <span id="bd-spend-pct">0%</span>
+                  </div>
+                </div>
+                <div class="breakdown-bar"><div class="breakdown-fill spend-fill" id="bd-spend-bar" style="width:0%"></div></div>
+                <p class="breakdown-tip" id="bd-spend-tip">Track expenses to improve discipline</p>
+              </div>
+              <div class="breakdown-card">
+                <div class="breakdown-head">
+                  <span class="breakdown-icon">🛡️</span>
+                  <div>
+                    <strong>Credit Passport</strong>
+                    <span id="bd-credit-pct">0%</span>
+                  </div>
+                </div>
+                <div class="breakdown-bar"><div class="breakdown-fill credit-fill" id="bd-credit-bar" style="width:0%"></div></div>
+                <p class="breakdown-tip" id="bd-credit-tip">Enable credit passport for a boost</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- TIPS TO IMPROVE -->
+          <div class="health-tips-card glass-card fade-up delay-3">
+            <div class="card-ribbon"></div>
+            <h3>🚀 Tips to Improve Your Score</h3>
+            <div class="improve-tips" id="improve-tips">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-wrap">
+        <p data-i18n="footerText">© 2026 AajPagar. Zero-cost Early Wage Access.</p>
+        <nav>
+          <a href="#">About Us</a>
+          <a href="#">Contact</a>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+        </nav>
+      </div>
+    </footer>
+    <script src="health.js"></script>
+    <a href="chat.html" class="chat-fab" title="Chat with AajPagar Buddy">🤖</a>
+  </body>
+</html>

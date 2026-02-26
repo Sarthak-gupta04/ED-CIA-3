@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="AajPagar — Help & Support. Raise tickets, read FAQs." />
+    <title>AajPagar | Help & Support</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="lang.js" defer></script>
+  </head>
+  <body>
+    <div class="bg-blobs" aria-hidden="true">
+      <div class="blob blob-1"></div>
+      <div class="blob blob-2"></div>
+      <div class="blob blob-3"></div>
+    </div>
+
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <div class="brand"><span class="brand-icon">⚡</span> AajPagar</div>
+        <a href="employee-home.html" class="btn btn-ghost-header">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          <span data-i18n="back">Back</span>
+        </a>
+      </div>
+    </header>
+
+    <main>
+      <!-- PAGE HERO -->
+      <section class="page-hero">
+        <div class="container fade-up">
+          <div class="page-hero-icon support-icon-bg">🎧</div>
+          <h1>Help & Support</h1>
+          <p class="lead">We're here to help. Raise a ticket or browse FAQs.</p>
+        </div>
+      </section>
+
+      <section class="support-section">
+        <div class="container">
+          <!-- RAISE TICKET -->
+          <div class="glass-card support-ticket-card fade-up delay-1">
+            <div class="card-ribbon"></div>
+            <h2>🎫 Raise a Support Ticket</h2>
+            <form id="ticket-form" class="form" novalidate>
+              <div class="input-group">
+                <span class="input-icon">👤</span>
+                <input id="ticketName" type="text" placeholder="Your name" required />
+              </div>
+              <div class="input-group">
+                <span class="input-icon">📂</span>
+                <select id="ticketCategory" required>
+                  <option value="">Select issue category</option>
+                  <option value="withdrawal">Withdrawal Issue</option>
+                  <option value="payment">Bill Payment Problem</option>
+                  <option value="upi">UPI Transaction Failed</option>
+                  <option value="account">Account / Login Issue</option>
+                  <option value="salary">Salary Not Reflecting</option>
+                  <option value="coupon">Coupon Not Working</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+              <div class="input-group">
+                <span class="input-icon">📝</span>
+                <textarea id="ticketDesc" rows="4" placeholder="Describe your issue in detail..." required></textarea>
+              </div>
+              <button class="btn btn-glow" type="submit">
+                <span>Submit Ticket</span>
+                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </button>
+            </form>
+            <p id="ticket-message" class="message" aria-live="polite"></p>
+          </div>
+
+          <!-- MY TICKETS -->
+          <div class="glass-card fade-up delay-2">
+            <h3>📋 My Tickets</h3>
+            <div id="tickets-list" class="tickets-list">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+
+          <!-- FAQ -->
+          <div class="faq-section fade-up delay-3">
+            <h3 class="section-title">❓ Frequently Asked Questions</h3>
+            <div class="faq-accordion" id="faq-accordion">
+              <div class="faq-item">
+                <button class="faq-question" type="button">
+                  <span>How does AajPagar work?</span>
+                  <svg class="faq-chevron" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <div class="faq-answer">
+                  <p>AajPagar lets you access your already-earned wages before payday. Your employer integrates with us, and based on days worked, up to 50% of your earned salary becomes available for instant withdrawal — with zero fees.</p>
+                </div>
+              </div>
+              <div class="faq-item">
+                <button class="faq-question" type="button">
+                  <span>Is there any fee for withdrawals?</span>
+                  <svg class="faq-chevron" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <div class="faq-answer">
+                  <p>No! AajPagar charges absolutely zero fees to employees. Our revenue comes from employer subscriptions and financial marketplace partnerships, not from you.</p>
+                </div>
+              </div>
+              <div class="faq-item">
+                <button class="faq-question" type="button">
+                  <span>How quickly do I receive the money?</span>
+                  <svg class="faq-chevron" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <div class="faq-answer">
+                  <p>Withdrawals are processed instantly. The money is transferred to your linked bank account within seconds via UPI/IMPS.</p>
+                </div>
+              </div>
+              <div class="faq-item">
+                <button class="faq-question" type="button">
+                  <span>Can I use partner coupons multiple times?</span>
+                  <svg class="faq-chevron" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <div class="faq-answer">
+                  <p>Each coupon has its own usage limits. Most coupons can be used once per user per month. New coupons from our partners are refreshed every month.</p>
+                </div>
+              </div>
+              <div class="faq-item">
+                <button class="faq-question" type="button">
+                  <span>How is my Financial Health Score calculated?</span>
+                  <svg class="faq-chevron" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <div class="faq-answer">
+                  <p>Your score (0–100) is based on four factors: savings rate, bill payment consistency, spending discipline, and credit passport status. Higher is better! Check the Financial Health page for details.</p>
+                </div>
+              </div>
+              <div class="faq-item">
+                <button class="faq-question" type="button">
+                  <span>How do I earn reward points?</span>
+                  <svg class="faq-chevron" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <div class="faq-answer">
+                  <p>You earn coins by paying bills, sending UPI payments, referring friends, maintaining savings streaks, and using partner coupons. Coins can be redeemed for discounts and cashback.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- CONTACT INFO -->
+          <div class="support-contact fade-up">
+            <div class="contact-cards">
+              <div class="contact-card">
+                <span class="contact-icon">📧</span>
+                <strong>Email Us</strong>
+                <span>support@aajpagar.app</span>
+              </div>
+              <div class="contact-card">
+                <span class="contact-icon">📞</span>
+                <strong>Call Us</strong>
+                <span>1800-123-AAJP (toll-free)</span>
+              </div>
+              <div class="contact-card">
+                <span class="contact-icon">🤖</span>
+                <strong>AI Assistant</strong>
+                <a href="chat.html">Talk to AajPagar Buddy →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-wrap">
+        <p data-i18n="footerText">© 2026 AajPagar. Zero-cost Early Wage Access.</p>
+        <nav>
+          <a href="#">About Us</a>
+          <a href="#">Contact</a>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+        </nav>
+      </div>
+    </footer>
+    <script src="support.js"></script>
+    <a href="chat.html" class="chat-fab" title="Chat with AajPagar Buddy">🤖</a>
+  </body>
+</html>

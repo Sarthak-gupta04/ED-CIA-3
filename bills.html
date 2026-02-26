@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="AajPagar — Pay bills and recharge instantly with zero convenience fee." />
+    <title>AajPagar | Bill Payments</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="lang.js" defer></script>
+  </head>
+  <body>
+    <div class="bg-blobs" aria-hidden="true">
+      <div class="blob blob-1"></div>
+      <div class="blob blob-2"></div>
+      <div class="blob blob-3"></div>
+    </div>
+
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <div class="brand"><span class="brand-icon">⚡</span> AajPagar</div>
+        <a href="employee-home.html" class="btn btn-ghost-header">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          <span data-i18n="back">Back</span>
+        </a>
+      </div>
+    </header>
+
+    <main>
+      <!-- PAGE HERO -->
+      <section class="page-hero">
+        <div class="container fade-up">
+          <div class="page-hero-icon bills-icon-bg">📱</div>
+          <h1 data-i18n="billsPageTitle">Bill Payments & Recharges</h1>
+          <p class="lead" data-i18n="billsPageSub">Pay your everyday bills — zero convenience fee</p>
+        </div>
+      </section>
+
+      <!-- CATEGORY GRID -->
+      <section class="bills-section">
+        <div class="container">
+          <h3 class="section-title" data-i18n="selectCategory">Select a category</h3>
+          <div class="category-grid fade-up delay-1">
+            <button class="category-card active" data-category="mobile">
+              <span class="cat-icon">📱</span>
+              <strong data-i18n="mobile">Mobile Recharge</strong>
+            </button>
+            <button class="category-card" data-category="electricity">
+              <span class="cat-icon">💡</span>
+              <strong data-i18n="electricity">Electricity</strong>
+            </button>
+            <button class="category-card" data-category="dth">
+              <span class="cat-icon">📺</span>
+              <strong data-i18n="dth">DTH</strong>
+            </button>
+            <button class="category-card" data-category="water">
+              <span class="cat-icon">💧</span>
+              <strong data-i18n="water">Water</strong>
+            </button>
+            <button class="category-card" data-category="gas">
+              <span class="cat-icon">🔥</span>
+              <strong data-i18n="gas">Gas</strong>
+            </button>
+            <button class="category-card" data-category="broadband">
+              <span class="cat-icon">🌐</span>
+              <strong data-i18n="broadband">Broadband</strong>
+            </button>
+          </div>
+
+          <!-- BILL FORM -->
+          <div class="bill-form-card glass-card fade-up delay-2">
+            <div class="card-ribbon"></div>
+            <h2 id="bill-form-title">📱 Mobile Recharge</h2>
+            <form id="bill-form" class="form" novalidate>
+              <div class="input-group">
+                <span class="input-icon">📋</span>
+                <input id="billerId" type="text" data-i18n-ph="phBillerId" placeholder="Enter number / consumer ID" required />
+              </div>
+              <div class="input-group">
+                <span class="input-icon">₹</span>
+                <input id="billAmount" type="number" min="1" step="0.01" data-i18n-ph="phBillAmount" placeholder="Amount (₹)" required />
+              </div>
+              <button class="btn btn-glow" type="submit">
+                <span data-i18n="btnPayBill">Pay Now — ₹0 fee</span>
+                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </button>
+            </form>
+            <p id="bill-message" class="message" aria-live="polite"></p>
+          </div>
+
+          <!-- BILL HISTORY -->
+          <div class="history fade-up delay-3">
+            <h4 data-i18n="billHistory">Recent Bill Payments</h4>
+            <ul id="bill-history-list"></ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-wrap">
+        <p data-i18n="footerText">© 2026 AajPagar. Zero-cost Early Wage Access.</p>
+        <nav>
+          <a href="#">About Us</a>
+          <a href="#">Contact</a>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+        </nav>
+      </div>
+    </footer>
+    <script src="bills.js"></script>
+    <a href="chat.html" class="chat-fab" title="Chat with AajPagar Buddy">🤖</a>
+  </body>
+</html>

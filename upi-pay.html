@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="AajPagar — Scan QR codes and pay anyone via UPI." />
+    <title>AajPagar | UPI / QR Pay</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="lang.js" defer></script>
+  </head>
+  <body>
+    <div class="bg-blobs" aria-hidden="true">
+      <div class="blob blob-1"></div>
+      <div class="blob blob-2"></div>
+      <div class="blob blob-3"></div>
+    </div>
+
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <div class="brand"><span class="brand-icon">⚡</span> AajPagar</div>
+        <a href="employee-home.html" class="btn btn-ghost-header">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          <span data-i18n="back">Back</span>
+        </a>
+      </div>
+    </header>
+
+    <main>
+      <!-- PAGE HERO -->
+      <section class="page-hero">
+        <div class="container fade-up">
+          <div class="page-hero-icon upi-icon-bg">
+            <svg width="32" height="32" fill="none" stroke="#fff" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4z"/><path d="M14 14h2v2h-2zM18 14h2v2h-2zM14 18h2v2h-2zM18 18h2v2h-2zM16 16h2v2h-2z"/></svg>
+          </div>
+          <h1 data-i18n="upiPageTitle">UPI / QR Pay</h1>
+          <p class="lead" data-i18n="upiPageSub">Scan any QR code to pay merchants instantly</p>
+        </div>
+      </section>
+
+      <section class="upi-section">
+        <div class="container">
+          <div class="upi-grid">
+            <!-- YOUR UPI ID -->
+            <div class="upi-id-card glass-card fade-up delay-1">
+              <div class="card-ribbon"></div>
+              <h3 data-i18n="yourUPI">Your AajPagar UPI ID</h3>
+              <div class="upi-id-display" id="upi-id-display">loading@aajpagar</div>
+              <button class="btn btn-secondary btn-sm" id="btn-copy-upi">📋 Copy</button>
+            </div>
+
+            <!-- SCAN / UPLOAD QR -->
+            <div class="qr-scan-card glass-card fade-up delay-2">
+              <div class="card-ribbon"></div>
+              <h3 data-i18n="scanQR">Scan QR Code</h3>
+              <p class="card-sub" data-i18n="scanSub">Point your camera or upload a QR image</p>
+              
+              <div class="qr-scanner-area" id="qr-scanner-area">
+                <div class="scanner-frame">
+                  <div class="scanner-corner tl"></div>
+                  <div class="scanner-corner tr"></div>
+                  <div class="scanner-corner bl"></div>
+                  <div class="scanner-corner br"></div>
+                  <div class="scanner-line"></div>
+                  <p class="scanner-text">📷 Ready to scan</p>
+                </div>
+              </div>
+
+              <div class="qr-actions">
+                <label class="btn btn-glow qr-upload-btn">
+                  📁 <span data-i18n="btnUpload">Upload QR Image</span>
+                  <input type="file" id="qr-upload" accept="image/*" hidden />
+                </label>
+                <button class="btn btn-secondary" id="btn-camera">
+                  📸 <span data-i18n="btnCamera">Open Camera</span>
+                </button>
+              </div>
+              <p id="qr-message" class="message" aria-live="polite"></p>
+
+              <!-- QR preview -->
+              <div class="qr-preview hidden" id="qr-preview">
+                <img id="qr-preview-img" alt="Uploaded QR" />
+                <p class="qr-preview-status">✅ QR code detected! Ready to pay.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- MANUAL UPI PAY -->
+          <div class="manual-pay-card glass-card fade-up delay-3">
+            <div class="card-ribbon"></div>
+            <h3 data-i18n="orPayManual">Or enter UPI ID manually</h3>
+            <form id="upi-manual-form" class="form" novalidate>
+              <div class="upi-form-row">
+                <div class="input-group">
+                  <span class="input-icon">@</span>
+                  <input id="upiIdInput" type="text" data-i18n-ph="phUpiId" placeholder="Enter UPI ID (e.g. name@upi)" required />
+                </div>
+                <div class="input-group">
+                  <span class="input-icon">₹</span>
+                  <input id="upiAmountInput" type="number" min="1" step="0.01" data-i18n-ph="phUpiAmount" placeholder="Amount (₹)" required />
+                </div>
+                <button class="btn btn-glow" type="submit">
+                  <span data-i18n="btnSendMoney">Send Money</span>
+                  <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+                </button>
+              </div>
+            </form>
+            <p id="upi-message" class="message" aria-live="polite"></p>
+          </div>
+
+          <!-- RECENT CONTACTS -->
+          <div class="recent-contacts fade-up">
+            <h4 data-i18n="recentUPI">Recent Contacts</h4>
+            <div class="contacts-grid" id="contacts-grid">
+              <div class="contact-chip">
+                <div class="contact-avatar" style="background:linear-gradient(135deg,#f59e0b,#ef4444)">R</div>
+                <span>rahul@upi</span>
+              </div>
+              <div class="contact-chip">
+                <div class="contact-avatar" style="background:linear-gradient(135deg,#8b5cf6,#06b6d4)">P</div>
+                <span>priya@paytm</span>
+              </div>
+              <div class="contact-chip">
+                <div class="contact-avatar" style="background:linear-gradient(135deg,#22c55e,#16a34a)">S</div>
+                <span>shop123@ybl</span>
+              </div>
+              <div class="contact-chip">
+                <div class="contact-avatar" style="background:linear-gradient(135deg,#ec4899,#f43f5e)">A</div>
+                <span>amit@okaxis</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-wrap">
+        <p data-i18n="footerText">© 2026 AajPagar. Zero-cost Early Wage Access.</p>
+        <nav>
+          <a href="#">About Us</a>
+          <a href="#">Contact</a>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+        </nav>
+      </div>
+    </footer>
+    <script src="upi-pay.js"></script>
+    <a href="chat.html" class="chat-fab" title="Chat with AajPagar Buddy">🤖</a>
+  </body>
+</html>
